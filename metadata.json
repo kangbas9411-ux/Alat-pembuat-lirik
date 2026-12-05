@@ -1,0 +1,6 @@
+{
+  "name": "Kangbas Chat",
+  "description": "Aplikasi chat pintar terintegrasi Gemini AI untuk ruang aplikasi kangbas.my.ad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

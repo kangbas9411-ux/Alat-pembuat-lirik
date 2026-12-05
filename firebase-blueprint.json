@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "A user-owned Gemini AI chat room inside Kangbas Chat.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Display title of the chat room (1-80 chars)." },
+        "persona": { "type": "string", "enum": ["umum", "kreatif", "kode", "belajar"], "description": "Gemini system persona mode." },
+        "lastMessagePreview": { "type": "string", "description": "Short preview of the latest message (0-200 chars)." },
+        "messageCount": { "type": "integer", "description": "Total number of persisted messages in the room." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "persona", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single user or Gemini model message inside a chat room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Parent chat room document ID." },
+        "userId": { "type": "string", "description": "Denormalized owner Firebase Auth UID." },
+        "sender": { "type": "string", "enum": ["user", "model"], "description": "Message author role." },
+        "text": { "type": "string", "description": "Message body text (1-32000 chars)." },
+        "hasImage": { "type": "boolean", "description": "Whether the user attached a photo to this message." },
+        "modelUsed": { "type": "string", "description": "Optional Gemini model name that generated the reply." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["roomId", "userId", "sender", "text", "hasImage", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "User-scoped Gemini AI chat rooms."
+    },
+    "/users/{userId}/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Ordered chat messages belonging to a user's chat room."
+    }
+  }
+}
